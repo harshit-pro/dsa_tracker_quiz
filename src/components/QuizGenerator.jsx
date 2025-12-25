@@ -65,7 +65,7 @@ const QuizGenerator = ({ onQuizComplete }) => {
         setShowExplanation(false);
       } else {
         setQuizCompleted(true);
-        saveQuizScore(selectedCategory, score + (selectedAnswer === quiz[currentQuestion].correct ? 1 : 0), quiz.length);
+        saveQuizScore(selectedCategory, score, quiz.length);
         onQuizComplete();
       }
     }
