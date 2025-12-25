@@ -54,8 +54,9 @@ const QuizGenerator = ({ onQuizComplete }) => {
     if (!showExplanation && quizMode === 'predefined') {
       setShowExplanation(true);
       const isCorrect = selectedAnswer === quiz[currentQuestion].correct;
+      const newScore = isCorrect ? score + 1 : score;
       if (isCorrect) {
-        setScore(score + 1);
+        setScore(newScore);
       }
       setAnswers([...answers, { question: currentQuestion, selected: selectedAnswer, correct: isCorrect }]);
     } else {
@@ -64,8 +65,14 @@ const QuizGenerator = ({ onQuizComplete }) => {
         setSelectedAnswer(null);
         setShowExplanation(false);
       } else {
+        // Calculate final score from answers array to ensure accuracy
+        const finalScore = answers.reduce((sum, ans) => sum + (ans.correct ? 1 : 0), 0);
+        // Add the last question's score
+        const lastQuestionCorrect = selectedAnswer === quiz[currentQuestion].correct;
+        const totalScore = finalScore + (lastQuestionCorrect ? 1 : 0);
+        
         setQuizCompleted(true);
-        saveQuizScore(selectedCategory, score, quiz.length);
+        saveQuizScore(selectedCategory, totalScore, quiz.length);
         onQuizComplete();
       }
     }
